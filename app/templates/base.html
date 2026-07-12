@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Signal — Churn Intelligence{% endblock %}</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidenav">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="bar bar-1"></span><span class="bar bar-2"></span><span class="bar bar-3"></span><span class="bar bar-4"></span>
+        </span>
+        <span class="brand-name">Signal</span>
+      </div>
+      <nav>
+        <a href="/" class="{{ 'active' if active == 'overview' else '' }}">
+          <span class="nav-label">01</span> Overview
+        </a>
+        <a href="/customers" class="{{ 'active' if active == 'customers' else '' }}">
+          <span class="nav-label">02</span> Customer Risk
+        </a>
+        <a href="/simulator" class="{{ 'active' if active == 'simulator' else '' }}">
+          <span class="nav-label">03</span> Retention Simulator
+        </a>
+      </nav>
+      <div class="sidenav-footer">
+        Telecom Churn Intelligence<br>
+        <span class="muted">Built with Python · Flask · SQLite · D3.js</span>
+      </div>
+    </aside>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Retention Simulator — Signal{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="eyebrow">What-if planning</p>
+  <h1>Test a retention offer before you spend on it</h1>
+  <p class="lede">Pick a risk band and a discount offer to see projected retained customers and net revenue impact.</p>
+</header>
+
+<section class="panel-grid panel-grid-sim">
+  <div class="panel">
+    <h2>Offer parameters</h2>
+    <div class="form-row">
+      <label for="sim-risk-band">Target risk band</label>
+      <select id="sim-risk-band">
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="sim-offer-type">Offer type</label>
+      <select id="sim-offer-type">
+        <option value="Discount">Percentage discount</option>
+        <option value="Loyalty credit">Loyalty credit</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="sim-discount">Discount: <span id="sim-discount-value">15</span>%</label>
+      <input type="range" id="sim-discount" min="0" max="50" value="15" step="1">
+    </div>
+    <button id="sim-run-btn" class="btn-primary">Run simulation</button>
+    <p class="assumption-note">Assumption model documented in <code>app/simulate.py</code> — this is a transparent business-logic demo, not a fitted model.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Projected impact</h2>
+    <div id="sim-results" class="sim-results">
+      <p class="muted">Run a simulation to see results.</p>
+    </div>
+    <div id="chart-sim"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/api.js"></script>
+<script src="/static/js/charts.js"></script>
+<script src="/static/js/simulator.js"></script>
+{% endblock %}

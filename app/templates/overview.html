@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Overview — Signal{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="eyebrow">Network status · live model output</p>
+  <h1>Where churn risk is concentrated right now</h1>
+  <p class="lede">Every customer scored by the trained model, rolled up by contract type and revenue exposure.</p>
+</header>
+
+<section class="stat-row" id="stat-row">
+  <div class="stat-card">
+    <span class="stat-label">Total customers</span>
+    <span class="stat-value" id="stat-total">—</span>
+  </div>
+  <div class="stat-card stat-card-alert">
+    <span class="stat-label">High-risk customers</span>
+    <span class="stat-value" id="stat-high-risk">—</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Avg. churn probability</span>
+    <span class="stat-value" id="stat-avg-prob">—</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Model ROC-AUC</span>
+    <span class="stat-value" id="stat-roc-auc">—</span>
+  </div>
+</section>
+
+<section class="panel-grid">
+  <div class="panel">
+    <h2>Churn rate by contract type</h2>
+    <p class="panel-sub">Month-to-month customers are typically the highest-exposure segment.</p>
+    <div id="chart-contract"></div>
+  </div>
+  <div class="panel">
+    <h2>Monthly revenue at risk</h2>
+    <p class="panel-sub">Recurring monthly revenue attached to each risk band.</p>
+    <div id="chart-revenue"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Model performance notes</h2>
+  <p class="panel-sub" id="model-note">Loading model metrics…</p>
+  <div id="metrics-table"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/api.js"></script>
+<script src="/static/js/charts.js"></script>
+<script src="/static/js/overview.js"></script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Customer Risk — Signal{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="eyebrow">Customer-level detail</p>
+  <h1>Every customer, ranked by churn probability</h1>
+  <p class="lede">Filter by risk band. Each row shows the top model-driven reasons behind the score.</p>
+</header>
+
+<div class="filter-row">
+  <label for="risk-filter">Risk band</label>
+  <select id="risk-filter">
+    <option value="All">All</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+  </select>
+  <span id="row-count" class="muted"></span>
+</div>
+
+<div class="panel">
+  <table class="data-table" id="customer-table">
+    <thead>
+      <tr>
+        <th>Customer ID</th>
+        <th>Contract</th>
+        <th>Tenure (mo)</th>
+        <th>Monthly Charges</th>
+        <th>Churn Probability</th>
+        <th>Risk Band</th>
+        <th>Top Reasons</th>
+      </tr>
+    </thead>
+    <tbody id="customer-table-body"></tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/api.js"></script>
+<script src="/static/js/customers.js"></script>
+{% endblock %}

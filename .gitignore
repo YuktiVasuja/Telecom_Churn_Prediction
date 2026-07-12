@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+db/telecom.db
+ml/model.pkl
+data/raw/*.csv
+!data/raw/.gitkeep
+powerbi/data/*.csv
+.venv/
+venv/
+*.egg-info/
+.DS_Store
